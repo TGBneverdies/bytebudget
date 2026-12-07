@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131a">
+  <title>ByteBudget — Simple Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><div class="brand"><span class="logo">₹</span><span>ByteBudget</span></div><p class="muted">A clearer view of your everyday spending.</p></div>
+      <span class="pill">PERSONAL FINANCE</span>
+    </header>
+
+    <section class="summary">
+      <p class="eyebrow">TOTAL SPENT THIS MONTH</p>
+      <div class="total" id="total">₹0.00</div>
+      <p class="muted">Based on the expenses you add below</p>
+    </section>
+
+    <section class="panel">
+      <div class="heading"><div><p class="eyebrow">TRACK IT</p><h2>Add an expense</h2></div></div>
+      <form id="expense-form">
+        <label>Description<input id="description" maxlength="70" placeholder="e.g. Bus fare" required></label>
+        <div class="form-row">
+          <label>Amount (₹)<input id="amount" type="number" min="0.01" step="0.01" placeholder="120" required></label>
+          <label>Category<select id="category"><option>Food</option><option>Travel</option><option>Shopping</option><option>Study</option><option>Bills</option><option>Other</option></select></label>
+        </div>
+        <label>Date<input id="date" type="date" required></label>
+        <button class="primary" type="submit">Add expense</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>Recent expenses</h2></div><button class="clear" id="clear">Clear all</button></div>
+      <div id="expenses" class="expenses"></div>
+      <p class="empty" id="empty">No expenses yet. Add your first entry above.</p>
+    </section>
+    <footer>ByteBudget stores your entries only in this browser. It does not connect to a bank.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
